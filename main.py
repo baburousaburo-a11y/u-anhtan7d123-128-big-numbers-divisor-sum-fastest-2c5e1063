@@ -15,13 +15,12 @@ SMALL = _primes()
 BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
 def is_prime(n):
+    # Callers have already stripped every prime factor below 1000,
+    # so Miller-Rabin alone decides here (also correct for small n).
     if n < 2:
         return False
-    for p in SMALL:
-        if p * p > n:
-            return True
-        if n % p == 0:
-            return n == p
+    if n % 2 == 0:
+        return n == 2
     d = n - 1
     s = (d & -d).bit_length() - 1
     d >>= s
